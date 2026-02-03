@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Baby Teninla 💘</title>
+  <meta name="description" content="A cute + funny Valentine ask page." />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#3b0d2a;
+      --accent:#ff3b7a;
+      --accent2:#ffb703;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:#fff;
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 800px at 20% 15%, rgba(255,59,122,.35), transparent 60%),
+        radial-gradient(900px 600px at 80% 10%, rgba(255,183,3,.22), transparent 55%),
+        radial-gradient(900px 700px at 70% 90%, rgba(120,90,255,.18), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    /* floating hearts */
+    .hearts{position:fixed; inset:0; pointer-events:none; opacity:.9}
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      transform:rotate(45deg);
+      background:rgba(255,255,255,.18);
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,.25));
+      animation: floatUp linear infinite;
+      border-radius:3px;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart:before{left:-7px; top:0}
+    .heart:after{top:-7px; left:0}
+
+    @keyframes floatUp{
+      from{transform:translateY(20vh) rotate(45deg); opacity:0}
+      10%{opacity:.9}
+      to{transform:translateY(-120vh) rotate(45deg); opacity:0}
+    }
+
+    .wrap{
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .shell{
+      width:min(560px, 94vw);
+      position:relative;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      font-size:14px;
+      color:rgba(255,255,255,.9);
+      margin-bottom:14px;
+      backdrop-filter: blur(10px);
+    }
+    .badge .dot{
+      width:9px; height:9px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(255,59,122,.18);
+    }
+
+    .card{
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .top{
+      padding:22px 22px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+    }
+    .title{
+      font-size:22px;
+      line-height:1.2;
+      margin:0;
+      letter-spacing:-.2px;
+    }
+    .subtitle{
+      margin:10px 0 0;
+      font-size:14px;
+      color:rgba(255,255,255,.82);
+      line-height:1.5;
+    }
+    .stamp{
+      width:46px; height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,59,122,.18);
+      border:1px solid rgba(255,59,122,.35);
+      flex:0 0 auto;
+    }
+    .divider{height:1px; background:rgba(255,255,255,.18)}
+
+    /* Envelope view */
+    .envelope{
+      padding:22px;
+      display:grid;
+      gap:14px;
+    }
+    .envBox{
+      width:100%;
+      border-radius:18px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.22);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .envBox:before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,59,122,.25), transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(255,183,3,.18), transparent 55%);
+      transform: rotate(6deg);
+    }
+    .envInner{position:relative; z-index:1}
+    .envRow{display:flex; justify-content:space-between; gap:12px; align-items:center}
+    .pill{
+      font-size:13px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.18);
+      color:rgba(255,255,255,.92);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:62%;
+    }
+
+    .btn{
+      border:0;
+      padding:12px 16px;
+      font-weight:800;
+      border-radius:14px;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease, background .12s ease;
+      font-family:var(--font);
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px) scale(.99)}
+
+    .btnPrimary{
+      background:linear-gradient(135deg, var(--accent), #ff5ea3);
+      color:white;
+      box-shadow:0 12px 24px rgba(255,59,122,.28);
+    }
+    .btnPrimary:hover{filter:brightness(1.03)}
+
+    .btnGhost{
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.22);
+      color:white;
+    }
+    .btnGhost:hover{filter:brightness(1.05)}
+
+    .fine{
+      font-size:12px;
+      color:rgba(255,255,255,.75);
+      line-height:1.5;
+      margin:0;
+    }
+
+    /* Letter view */
+    .letter{
+      display:none;
+      padding:22px;
+      color:#101318;
+      background:rgba(255,255,255,.94);
+    }
+    .letter h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.3px;
+    }
+    .letter p{
+      margin:12px 0 0;
+      color:#2c3440;
+      line-height:1.65;
+      font-size:15px;
+    }
+    .note{
+      margin-top:16px;
+      padding:14px 14px;
+      background:rgba(255,59,122,.08);
+      border:1px solid rgba(255,59,122,.22);
+      border-radius:16px;
+    }
+    .actions{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .mini{
+      font-size:12px;
+      color:#5a6675;
+      margin-top:10px;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.18);
+      padding:10px 14px;
+      border-radius:999px;
+      color:rgba(255,255,255,.92);
+      font-size:13px;
+      backdrop-filter: blur(10px);
+      box-shadow:0 16px 40px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease;
+    }
+    .toast.show{opacity:1}
+
+    /* reveal toggle */
+    .reveal .envelope{display:none}
+    .reveal .letter{display:block}
+
+    @media (prefers-reduced-motion: reduce){
+      .heart{animation:none; opacity:.25}
+      .btn{transition:none}
+      .toast{transition:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <main class="wrap">
+    <section class="shell">
+      <div class="badge"><span class="dot"></span><span id="badgeText">A little message for My Baby Teninla</span></div>
+
+      <div class="card" id="card">
+        <div class="top">
+          <div>
+            <h1 class="title">A quick question (and a tiny joke)…</h1>
+            <p class="subtitle">Open the letter, read it, and answer honestly. No pressure — just vibes.</p>
+          </div>
+          <div class="stamp" title="heart">
+            <span style="font-size:20px" aria-hidden="true">❤</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <!-- Envelope -->
+        <div class="envelope">
+          <div class="envBox">
+            <div class="envInner">
+              <div class="envRow">
+                <div class="pill" id="toLine">To: My Baby Teninla</div>
+                <div class="pill" id="fromLine">From: Your favorite human</div>
+              </div>
+              <p class="fine" style="margin:14px 0 0">
+                Optional: you can still personalize with a link like <span style="opacity:.9">?to=Name&from=Name</span>
+              </p>
+            </div>
+          </div>
+
+          <button class="btn btnPrimary" id="openBtn" aria-label="Open the letter">Open the letter ✉️</button>
+          <p class="fine">Make sure you open it in a browser (Chrome/Safari), not inside a chat preview.</p>
+        </div>
+
+        <!-- Letter -->
+        <div class="letter" id="letter">
+          <h2 id="headline">My Baby Teninla, will you be my Valentine?</h2>
+          <p id="message">
+            I have a serious question with zero seriousness: will you be my Valentine? 😄<br><br>
+            I’m officially applying for the role of your Valentine — benefits include: bad jokes, good vibes,
+            and me pretending I won’t steal your snacks (I will).<br><br>
+            If you say yes, I’ll be smiling like I just got free data. If you’re not feeling it, that’s totally okay — no pressure at all.
+          </p>
+
+          <div class="note">
+            <strong style="display:block; margin-bottom:6px">Plan idea (optional):</strong>
+            <span id="plan">Ice cream + a short walk + one goofy selfie 📸</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btnPrimary" id="yesBtn">Yes 💘</button>
+            <button class="btn btnGhost" id="maybeBtn">Not sure yet</button>
+            <button class="btn btnGhost" id="backBtn">Close</button>
+          </div>
+
+          <p class="mini">PS: If you share this link, it’s already set up with her name — no edits needed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Defaults (no editing needed)
+    const DEFAULT_TO = "My Baby Teninla";
+    const DEFAULT_FROM = "Your favorite human";
+    const DEFAULT_PLAN = "Ice cream + a short walk + one goofy selfie 📸";
+
+    // Optional personalization via URL parameters:
+    // ?to=Teninla&from=IPF&plan=Pizza%20date
+    const params = new URLSearchParams(location.search);
+    const to = (params.get("to") || DEFAULT_TO).trim();
+    const from = (params.get("from") || DEFAULT_FROM).trim();
+    const plan = (params.get("plan") || DEFAULT_PLAN).trim();
+
+    // Update UI
+    document.getElementById("toLine").textContent = `To: ${to}`;
+    document.getElementById("fromLine").textContent = `From: ${from}`;
+    document.getElementById("badgeText").textContent = `A little message for ${to}`;
+    document.getElementById("headline").textContent = `${to}, will you be my Valentine?`;
+    document.getElementById("plan").textContent = decodeURIComponent(plan);
+
+    // Behavior
+    const card = document.getElementById("card");
+    const openBtn = document.getElementById("openBtn");
+    const backBtn = document.getElementById("backBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const maybeBtn = document.getElementById("maybeBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    openBtn.addEventListener("click", () => card.classList.add("reveal"));
+    backBtn.addEventListener("click", () => card.classList.remove("reveal"));
+
+    yesBtn.addEventListener("click", () => {
+      showToast(`Yay! Happy Valentine’s, ${to} 💖`);
+      burstHearts();
+    });
+
+    maybeBtn.addEventListener("click", () => {
+      showToast("No worries — take your time 🙂");
+    });
+
+    // Floating hearts background
+    const hearts = document.getElementById("hearts");
+    const HEART_COUNT = 26;
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    for (let i=0; i<HEART_COUNT; i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = rand(0, 100);
+      const delay = rand(0, 10);
+      const dur = rand(10, 22);
+      const size = rand(10, 18);
+      h.style.left = left + "vw";
+      h.style.bottom = rand(-20, 20) + "vh";
+      h.style.animationDelay = delay + "s";
+      h.style.animationDuration = dur + "s";
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      hearts.appendChild(h);
+    }
+
+    // Celebration burst
+    function burstHearts(){
+      const burst = document.createElement("div");
+      burst.style.position = "fixed";
+      burst.style.inset = "0";
+      burst.style.pointerEvents = "none";
+      document.body.appendChild(burst);
+
+      const pieces = 24;
+      for (let i=0; i<pieces; i++){
+        const s = document.createElement("div");
+        s.textContent = "❤";
+        s.style.position = "absolute";
+        s.style.left = "50%";
+        s.style.top = "52%";
+        s.style.fontSize = rand(14, 22) + "px";
+        s.style.transform = "translate(-50%,-50%)";
+        s.style.opacity = "0";
+        s.style.transition = "transform 900ms ease, opacity 900ms ease";
+        burst.appendChild(s);
+
+        const angle = rand(0, Math.PI*2);
+        const dist = rand(120, 260);
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+
+        requestAnimationFrame(() => {
+          s.style.opacity = "1";
+          s.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rand(-50,50)}deg)`;
+        });
+
+        setTimeout(() => { s.style.opacity = "0"; }, 650);
+      }
+
+      setTimeout(() => burst.remove(), 1000);
+    }
+  </script>
+</body>
+</html>
